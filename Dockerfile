@@ -1,4 +1,4 @@
-FROM openjdk:alpine
+FROM eclipse-temurin:17-jre-alpine
 
 # Build-time metadata as defined at http://label-schema.org
 ARG BUILD_DATE
@@ -15,9 +15,9 @@ LABEL org.label-schema.build-date=$BUILD_DATE \
         org.label-schema.schema-version="1.0"
 
 RUN apk add --no-cache --upgrade curl
-RUN mkdir /opt/
+RUN mkdir -p /opt/
 
-RUN curl -vv -L -o /opt/symmetric-ds.zip https://downloads.sourceforge.net/project/symmetricds/symmetricds/symmetricds-3.15/symmetric-server-3.15.4.zip \
+RUN curl -vv -L -o /opt/symmetric-ds.zip https://downloads.sourceforge.net/project/symmetricds/symmetricds/symmetricds-3.15/symmetric-server-3.15.22.zip \
 && unzip /opt/symmetric-ds.zip \
 && rm -f /opt/symmetric-ds.zip \
 && mv symmetric-server* /opt/symmetric-ds

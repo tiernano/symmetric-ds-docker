@@ -6,13 +6,18 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
+
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+      run: docker build . --tag symmetricds
+    - name: Check that SymmetricDS starts
+      run: |
+        docker run -d --name sym symmetricds
+        for i in $(seq 30); do docker logs sym 2>&1 | grep -q 'Started SymmetricLauncher' && exit 0; sleep 2; done
+        docker logs sym; exit 1
